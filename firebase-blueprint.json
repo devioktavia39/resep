@@ -1,0 +1,367 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil pengguna Dapur Rasa termasuk preferensi memasak dan peran akses.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "cookingLevel": {
+          "type": "string",
+          "enum": ["Pemula", "Rumahan", "Mahir"]
+        },
+        "favoriteCuisine": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Kategori masakan Indonesia, Internasional, dan jenis hidangan.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "group": {
+          "type": "string",
+          "enum": ["Indonesia", "Internasional", "Lainnya"]
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "name", "group", "description", "updatedAt"]
+    },
+    "Recipe": {
+      "title": "Recipe",
+      "description": "Resep masakan lengkap beserta bahan, takaran, langkah memasak, dan estimasi biaya Rupiah.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "slug": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 600
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "subCategories": {
+          "type": "array",
+          "description": "Kategori tambahan seperti Olahan Ayam, Makanan Pedas."
+        },
+        "cuisineOrigin": {
+          "type": "string",
+          "enum": ["Indonesia", "Internasional"]
+        },
+        "mainIngredient": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 150000
+        },
+        "visualTheme": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "prepTimeMinutes": {
+          "type": "number"
+        },
+        "cookTimeMinutes": {
+          "type": "number"
+        },
+        "servings": {
+          "type": "number"
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["Mudah", "Sedang", "Sulit"]
+        },
+        "estimatedCostIdr": {
+          "type": "number"
+        },
+        "servingSuggestion": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "cookingTips": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "ingredients": {
+          "type": "array",
+          "description": "Daftar bahan terstruktur."
+        },
+        "steps": {
+          "type": "array",
+          "description": "Daftar langkah memasak."
+        },
+        "rating": {
+          "type": "number"
+        },
+        "reviewCount": {
+          "type": "number"
+        },
+        "views": {
+          "type": "number"
+        },
+        "favoritesCount": {
+          "type": "number"
+        },
+        "isFeatured": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "category",
+        "cuisineOrigin",
+        "mainIngredient",
+        "prepTimeMinutes",
+        "cookTimeMinutes",
+        "servings",
+        "difficulty",
+        "estimatedCostIdr",
+        "ingredients",
+        "steps",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Ulasan dan rating pengguna terhadap resep tertentu.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "recipeId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "rating": {
+          "type": "number"
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 600
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "recipeId", "userId", "userName", "rating", "comment", "createdAt", "updatedAt"]
+    },
+    "Favorite": {
+      "title": "Favorite",
+      "description": "Referensi resep favorit milik pengguna.",
+      "type": "object",
+      "properties": {
+        "recipeId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "savedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["recipeId", "userId", "savedAt"]
+    },
+    "HistoryEntry": {
+      "title": "HistoryEntry",
+      "description": "Riwayat resep yang dibuka pengguna.",
+      "type": "object",
+      "properties": {
+        "recipeId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "viewedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["recipeId", "userId", "viewedAt"]
+    },
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "Pelanggan buletin resep mingguan Dapur Rasa.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "subscribedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "subscribedAt"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Dokumen penanda hak akses administrator.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "grantedAt"]
+    }
+  },
+  "firestore": {
+    "/recipes/{recipeId}": {
+      "schema": { "$ref": "#/entities/Recipe" },
+      "description": "Katalog resep publik Dapur Rasa. Dapat dibaca semua pengunjung, dikelola oleh admin."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Daftar kategori masakan. Dapat dibaca semua pengunjung, dikelola oleh admin."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Ulasan dan rating pengguna untuk resep (tanpa PII email)."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Profil pribadi pengguna termasuk PII, hanya dapat diakses pemilik atau admin."
+    },
+    "/users/{userId}/favorites/{recipeId}": {
+      "schema": { "$ref": "#/entities/Favorite" },
+      "description": "Daftar resep favorit pribadi pengguna."
+    },
+    "/users/{userId}/history/{recipeId}": {
+      "schema": { "$ref": "#/entities/HistoryEntry" },
+      "description": "Riwayat resep yang terakhir dilihat pengguna."
+    },
+    "/newsletterSubscribers/{subscriberId}": {
+      "schema": { "$ref": "#/entities/NewsletterSubscriber" },
+      "description": "Email pelanggan newsletter, hanya dapat dibaca dan dikelola oleh admin."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Daftar UID administrator terverifikasi."
+    }
+  }
+}

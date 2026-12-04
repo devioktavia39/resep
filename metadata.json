@@ -1,0 +1,6 @@
+{
+  "name": "Dapur Rasa",
+  "description": "Platform digital inspirasi resep masakan Indonesia dan internasional lengkap dengan takaran porsi otomatis, fitur masak dari bahan di kulkas, estimasi biaya Rupiah, dan dashboard kurasi resep.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
